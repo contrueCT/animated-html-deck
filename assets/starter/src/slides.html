@@ -1,0 +1,210 @@
+  <!-- ============ 01 · 封面：标题 + 概念动图 + 议程 ============ -->
+  <section class="slide s1" data-ch="0"
+    data-title="当 Agent 成为团队成员 —— 协作心得"
+    data-note="讲者备注写在 data-note 里，按 N 打开。">
+    <div class="s1-eyebrow" data-a style="--d:0">组内分享 · 产品名（一句话定位）</div>
+    <h1 class="s1-title" data-split><span class="ln">当 <em>Agent</em></span><span class="ln">成为团队成员</span></h1>
+    <p class="s1-sub" data-a style="--d:4">协作心得</p>
+    <div class="s1-viz tm" data-a style="--d:3" data-cycle="1800" data-rest="1">
+      <div class="tm-h"><b>团队成员</b><span class="tm-c"><i class="av">人</i>× 3</span><span class="tm-c bt"><i class="av bot" data-i="cpu"></i>× 3</span></div>
+      <svg width="620" height="430" viewBox="0 0 620 430">
+        <g class="wl" fill="none" stroke="#d4d8de" stroke-width="1.5" stroke-dasharray="4 5">
+          <path data-cy="1" d="M 180 120 L 220 120"/>
+          <path data-cy="2" d="M 400 120 L 440 120"/>
+          <path data-cy="3" d="M 530 190 L 530 234"/>
+        </g>
+        <g class="wp">
+          <path data-cy="1" pathLength="100" d="M 180 120 L 220 120"/>
+          <path data-cy="2" pathLength="100" d="M 400 120 L 440 120"/>
+          <path data-cy="3" pathLength="100" d="M 530 190 L 530 234"/>
+        </g>
+      </svg>
+      <div class="vt" data-cy="1" style="left:0;top:50px"><i class="av">A</i><b>同学 A</b><small>开发</small><span class="vst"><i></i><em class="idle">在线</em><em class="busy">指派中</em></span></div>
+      <div class="vt bt" data-cy="1 2" style="left:220px;top:50px"><i class="av bot" data-i="cpu"></i><b>coding-agent</b><small>Agent</small><span class="vst"><i></i><em class="idle">可被 @</em><em class="busy">执行中</em></span></div>
+      <div class="vt bt" data-cy="2 3" style="left:440px;top:50px"><i class="av bot" data-i="cpu"></i><b>review-agent</b><small>Agent</small><span class="vst"><i></i><em class="idle">可被 @</em><em class="busy">审查中</em></span></div>
+      <div class="vt bt join" data-cy="0" style="left:0;top:234px"><i class="av bot" data-i="cpu"></i><b>test-agent</b><small>Agent</small><span class="vst"><i></i><em class="idle">可被 @</em><em class="busy">刚加入</em></span><span class="new">新成员</span></div>
+      <div class="vt" style="left:220px;top:234px"><i class="av c">C</i><b>同学 C</b><small>开发</small><span class="vst"><i></i><em class="idle">在线</em></span></div>
+      <div class="vt" data-cy="3 4" style="left:440px;top:234px"><i class="av b">B</i><b>同学 B</b><small>负责人</small><span class="vst"><i></i><em class="idle">在线</em><em class="busy">确认中</em></span></div>
+      <div class="tm-feed">
+        <span data-cy="0"><i class="av bot" data-i="cpu"></i><b>test-agent</b> 加入了团队</span>
+        <span data-cy="1"><i class="av">A</i><b>同学 A：</b>@coding-agent 这个交给你</span>
+        <span data-cy="2"><i class="av bot" data-i="cpu"></i><b>coding-agent：</b>@review-agent 帮我看一下</span>
+        <span data-cy="3"><i class="av bot" data-i="cpu"></i><b>review-agent：</b>@同学B 有 2 处需要你确认</span>
+        <span data-cy="4"><i class="av b">B</i><b>同学 B：</b>确认，收口 ✓</span>
+      </div>
+    </div>
+    <div class="s1-agenda" data-a style="--d:5">
+      <div class="s1-ag on"><b>WHY</b><span class="t">为什么需要它</span><span class="s">三个真实痛点</span></div>
+      <div class="s1-ag"><b>WHAT</b><span class="t">它是什么</span><span class="s">架构、优势对比</span></div>
+      <div class="s1-ag"><b>HOW</b><span class="t">我们怎么用</span><span class="s">真实案例</span></div>
+      <div class="s1-ag"><b>NEXT</b><span class="t">下一步</span><span class="s">候选话题</span></div>
+    </div>
+    <div class="s1-foot" data-a style="--d:6">
+      <span class="s1-by">团队名</span>
+      <span><kbd>←</kbd> / <kbd>→</kbd> 翻页 · <kbd>N</kbd> 备注 · <kbd>G</kbd> 总览</span>
+      <span class="mono">example.com</span>
+    </div>
+  </section>
+
+  <!-- ============ 02 · 问题页（warm 章节）：左问题清单 + 右侧模拟界面循环点亮 ============ -->
+  <section class="slide s2 warm" data-ch="1"
+    data-title="WHY · 评审缺上下文"
+    data-note="问题页用橙色（.warm），解决方案页用蓝色。">
+    <div class="s2-left">
+      <div class="kicker" data-a style="--d:0"><b>WHY</b> · 评审缺上下文</div>
+      <h2 class="title lg" data-a style="--d:1">MR 评审<em>缺上下文</em></h2>
+      <div class="qs">
+        <div class="q" data-a style="--d:2">这次改动是为了什么？</div>
+        <div class="q" data-a style="--d:3">方案为什么这么选？</div>
+        <div class="q" data-a style="--d:4">自测验证过了吗？</div>
+        <div class="q" data-a style="--d:5">上一轮的意见改了没？</div>
+      </div>
+      <p class="s2-fact" data-a style="--d:6">评审人打开 MR，第一眼只有 diff：没有写整体描述的地方，<span class="nw">评论还散在各个版本里。</span></p>
+    </div>
+    <div class="win mr" data-a style="--d:2">
+      <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">代码平台 · MR 评审</div><div></div></div>
+      <div class="mr-body" data-cycle="1800">
+        <div class="mr-sec">
+          <span class="lbl">描述</span>
+          <span class="pin"><i>1</i>没有整体描述的位置</span>
+          <div class="mr-desc"><span>?</span></div>
+        </div>
+        <div class="mr-sec">
+          <span class="lbl">变更</span>
+          <div class="mr-tabs"><span data-cy="0">v1</span><span data-cy="1">v2</span><span data-cy="2">v3</span><span class="on" data-cy="3">v4</span></div>
+          <div class="diff" style="margin-top:10px">
+            <div class="h">@@ ThreadPoolConfig.java</div>
+            <div class="m">- executor = Executors.newCachedThreadPool();</div>
+            <div class="p">+ executor = new ThreadPoolExecutor(8, 32, 60, SECONDS,</div>
+            <div class="p">+     new ArrayBlockingQueue&lt;&gt;(1024));</div>
+            <div>  executor.allowCoreThreadTimeOut(true);</div>
+          </div>
+        </div>
+        <div class="mr-sec">
+          <span class="lbl">评论</span>
+          <span class="pin"><i>2</i>按版本散开，没有汇总视图</span>
+          <div class="cmts">
+            <div class="cmt" data-cy="0" style="left:0;top:0"><b>v1</b>队列长度怎么定的？</div>
+            <div class="cmt" data-cy="1" style="left:250px;top:50px"><b>v2</b>拒绝策略呢？</div>
+            <div class="cmt" data-cy="2" style="left:60px;top:104px"><b>v3</b>上一轮的问题改了吗？</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 · 对比矩阵：行 = WHY 里的问题，逐行聚焦 ============ -->
+  <section class="slide vc" data-ch="2"
+    data-title="WHAT · 为什么选它"
+    data-note="对比页的行直接用开头 WHY 的问题，让方案和痛点一一对上。">
+    <div class="kicker" data-a style="--d:0"><b>WHAT</b> · 优势对比</div>
+    <h2 class="title" data-a style="--d:1">为什么选 <em>它</em></h2>
+    <div class="body">
+    <div class="cmp" data-a style="--d:2" data-cycle="1700" data-rest="1">
+      <div class="cmp-h"><span class="lbl">WHY 里的问题</span><span><i class="ico" data-i="checklist"></i>传统看板</span><span><i class="ico" data-i="term"></i>个人 AI 工具</span><span class="mx"><i class="ico" data-i="layers"></i>本方案</span></div>
+      <div class="cmp-r" data-cy="0"><b>MR 缺上下文</b><span class="no">卡片和 MR 是两套</span><span class="mid">能帮写描述，留在个人会话</span><span class="yes">Issue 就是图文 MR 说明</span></div>
+      <div class="cmp-r" data-cy="1"><b>上下文散在会话里</b><span class="no">只排人，Agent 进不来</span><span class="mid">一人一会话，换人就断</span><span class="yes">上下文汇总到 Issue</span></div>
+      <div class="cmp-r" data-cy="2"><b>人和 Agent 交接</b><span class="no">只能人指派人</span><span class="no">交不出去</span><span class="yes">评论 @ 人或 Agent 即交接</span></div>
+      <div class="cmp-r" data-cy="3"><b>自动化编排</b><span class="mid">按规则流转状态</span><span class="mid">要人守着触发</span><span class="yes">定时 / Webhook 触发共享 Agent</span></div>
+      <p class="cmp-f"><i class="ico" data-i="link"></i>一句话边界说明：不替代现有系统，只做协作层。</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 · 概念动图：SVG 连线 + HTML 节点 + 移动令牌 + 字幕 ============ -->
+  <section class="slide vc" data-ch="2"
+    data-title="WHAT · 任务执行生命周期"
+    data-note="把截图里的技术流程图重画成动图：令牌沿着流程走，字幕同步解说，失败分支用红/橙色。">
+    <div class="kicker" data-a style="--d:0"><b>WHAT</b> · 关键流程</div>
+    <h2 class="title" data-a style="--d:1">任务执行<em>生命周期</em></h2>
+    <div class="body">
+    <div class="win lc-win" data-a style="--d:2">
+      <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">统一异步任务执行生命周期</div><span class="demo-tag" style="justify-self:end">动图</span></div>
+      <div class="lc" data-cycle="1300" data-rest="1">
+        <svg width="660" height="290" viewBox="0 0 660 290">
+          <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa1ad"/></marker></defs>
+          <g class="wl" fill="none" stroke="#c4c9d1" stroke-width="1.5" marker-end="url(#arr4)">
+            <path data-cy="1" d="M 130 65 C 160 65, 160 100, 188 100"/>
+            <path data-cy="6" d="M 130 155 C 160 155, 160 120, 188 120"/>
+            <path data-cy="2 7 11" d="M 330 110 L 388 110"/>
+            <path data-cy="4 12" d="M 520 95 C 540 95, 540 53, 558 53"/>
+            <path stroke-dasharray="4 4" d="M 520 125 C 540 125, 540 163, 558 163"/>
+            <path data-cy="9" d="M 470 150 L 470 228"/>
+            <path data-cy="10" d="M 330 255 C 262 255, 260 200, 260 147"/>
+          </g>
+          <g class="wp">
+            <path data-cy="1" pathLength="100" d="M 130 65 C 160 65, 160 100, 188 100"/>
+            <path data-cy="6" pathLength="100" d="M 130 155 C 160 155, 160 120, 188 120"/>
+            <path data-cy="2 7 11" pathLength="100" d="M 330 110 L 388 110"/>
+            <path data-cy="4 12" pathLength="100" d="M 520 95 C 540 95, 540 53, 558 53"/>
+            <path data-cy="9" pathLength="100" d="M 470 150 L 470 228"/>
+            <path data-cy="10" pathLength="100" d="M 330 255 C 262 255, 260 200, 260 147"/>
+          </g>
+          <text x="276" y="214" font-size="12" fill="#8b929e">重新入队</text>
+          <text x="482" y="194" font-size="12" fill="#8b929e">心跳超 15 秒</text>
+        </svg>
+        <div class="lnd src" data-cy="0" style="left:0;top:40px;width:130px"><i class="ico" data-i="link"></i>来源 A</div>
+        <div class="lnd src" data-cy="5" style="left:0;top:130px;width:130px"><i class="ico" data-i="file"></i>来源 B</div>
+        <div class="lnd lq" data-cy="1 6 10" style="left:190px;top:75px;width:140px"><b>任务队列</b><span class="slots"><i></i><i></i><i></i></span></div>
+        <div class="lnd wk" data-cy="2 3 7 8 11" style="left:390px;top:70px;width:130px"><b>Worker</b><span class="beat"><svg viewBox="0 0 60 16"><polyline points="0 8 18 8 22 2 27 14 31 8 60 8"/></svg>心跳</span></div>
+        <div class="lnd ok" data-cy="4 12" style="left:560px;top:30px;width:100px">成功完成</div>
+        <div class="lnd bad" style="left:560px;top:140px;width:100px">终态失败<small>超过重试上限</small></div>
+        <div class="lnd rp" data-cy="9" style="left:330px;top:230px;width:190px"><i class="ico" data-i="refresh"></i>Reaper 回收</div>
+        <i class="tok"></i>
+        <div class="lc-cap">
+          <span data-cy="0">① 任务登记</span>
+          <span data-cy="1">② 入队并持久化</span>
+          <span data-cy="2">③ Worker 原子领取</span>
+          <span data-cy="3">④ 执行中，持续心跳</span>
+          <span data-cy="4">⑤ 成功完成，进入终态</span>
+          <span data-cy="5">① 另一类任务登记</span>
+          <span data-cy="6">② 入队</span>
+          <span data-cy="7">③ 领取执行，持续心跳</span>
+          <span data-cy="8" class="warn">服务中断：心跳停止</span>
+          <span data-cy="9" class="warn">超过 15 秒无心跳，Reaper 回收</span>
+          <span data-cy="10">重新入队，重试有次数上限</span>
+          <span data-cy="11">重新领取执行</span>
+          <span data-cy="12">成功完成；超过上限才进入终态失败</span>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 · 真实截图 + 回扣问题的解答 ============ -->
+  <section class="slide" data-ch="3"
+    data-title="HOW · Issue 包含完整上下文"
+    data-note="截图放进浏览器窗口框，点击放大；右侧先回扣开头的问题，再给 2-3 条解答。">
+    <div class="kicker" data-a style="--d:0"><b>HOW</b> · 真实案例</div>
+    <h2 class="title" data-a style="--d:1">Issue 包含<em>完整上下文</em></h2>
+    <div class="s10-grid">
+      <div class="win s10-shot" data-a style="--d:2">
+        <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">example.com/issues/DEMO-1</div><div class="zoom-hint">⤢ 点击放大</div></div>
+        <div class="shot zoomable" data-src="./assets/placeholder.png"><img src="./assets/placeholder.png" alt="真实页面截图" /></div>
+      </div>
+      <div class="s10-right">
+        <div class="callback" data-a style="--d:3"><span class="lbl">回到开头的 ①</span>评审人打开 MR，第一眼只有 diff。</div>
+        <div class="ans">
+          <div class="an" data-a style="--d:4"><i>1</i><div><b>动机和验证写在一页</b>背景、改动范围、验证结果<span class="nw">都写清楚，</span><span class="nw">可以贴图。</span></div></div>
+          <div class="an" data-a style="--d:5"><i>2</i><div><b>直接绑定 MR</b>评审和合入状态自动同步。</div></div>
+          <div class="an" data-a style="--d:6"><i>3</i><div><b>评审先看上下文</b>先花一分钟看懂思路，再看 diff。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 · 结尾 ============ -->
+  <section class="slide s17" data-ch="4"
+    data-title="NEXT · 下一步"
+    data-note="结尾页同样用 data-split 标题。">
+    <div class="kicker" data-a style="--d:0"><b>NEXT</b> · 下一步</div>
+    <div class="nx-head">
+      <h2 class="nx-title" data-split>NEXT</h2>
+      <div class="nx-qa" data-a style="--d:2"><b>Q &amp; A</b><span>欢迎提问</span></div>
+    </div>
+    <div class="nx-cards" data-cycle="1600" data-rest="1">
+      <div class="nxc" data-a style="--d:3" data-cy="0"><i>01</i><b>候选话题一</b><span>一句话说明这个话题能带来什么。</span></div>
+      <div class="nxc" data-a style="--d:4" data-cy="1"><i>02</i><b>候选话题二</b><span>一句话说明这个话题能带来什么。</span></div>
+      <div class="nxc" data-a style="--d:5" data-cy="2"><i>03</i><b>候选话题三</b><span>一句话说明这个话题能带来什么。</span></div>
+    </div>
+  </section>

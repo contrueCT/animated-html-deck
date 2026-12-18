@@ -1,0 +1,54 @@
+  /* ================= UI CHROME ================= */
+  .hud {
+    position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 2px; padding: 4px;
+    border-radius: 10px;
+    background: #fff; border: 1px solid var(--line-2);
+    box-shadow: 0 8px 24px rgba(20, 23, 28, 0.12);
+    z-index: 90; opacity: 0; transition: opacity 0.3s;
+  }
+  .hud:hover, body.pointer .hud { opacity: 1; }
+  .hud button { border: 0; background: transparent; cursor: pointer; color: var(--ink-2); font: 600 12.5px/1 var(--sans); padding: 8px 12px; border-radius: 7px; }
+  .hud button:hover { background: var(--surface); color: var(--ink); }
+  .hud button.on { background: var(--accent-soft); color: var(--accent); }
+  .hud .count { font: 600 12.5px/1 var(--mono); color: var(--ink); padding: 0 10px; min-width: 64px; text-align: center; cursor: pointer; }
+  .hud .sep { width: 1px; height: 16px; background: var(--line-2); margin: 0 4px; }
+
+  .notes {
+    position: fixed; top: 16px; right: 16px; bottom: 70px; width: 400px; z-index: 95;
+    display: flex; flex-direction: column;
+    padding: 24px; border-radius: 12px;
+    background: #fff; border: 1px solid var(--line-2);
+    box-shadow: 0 20px 60px rgba(20, 23, 28, 0.18);
+    transform: translateX(calc(100% + 30px)); transition: transform 0.35s ease;
+  }
+  .notes.open { transform: none; }
+  .notes header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .notes header b { font-size: 14px; }
+  .notes header span { font: 500 11px/1 var(--mono); color: var(--ink-3); }
+  .nt-title { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+  .nt-text { font-size: 15px; line-height: 1.85; color: var(--ink-2); overflow: auto; user-select: text; }
+
+  .overview { position: fixed; inset: 0; z-index: 99; padding: 34px 48px; overflow: auto; background: rgba(240, 242, 245, 0.97); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .overview.open { opacity: 1; pointer-events: auto; }
+  .ov-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .ov-head b { font-size: 18px; }
+  .ov-head button { border: 1px solid var(--line-2); cursor: pointer; color: var(--ink); background: #fff; padding: 8px 14px; border-radius: 8px; font: 600 12.5px/1 var(--sans); }
+  .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 22px; }
+  .ov-card { cursor: pointer; }
+  .ov-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #fff; border: 1px solid var(--line-2); outline: 2px solid transparent; outline-offset: 3px; transition: outline-color 0.2s; }
+  .ov-card:hover .ov-thumb { outline-color: var(--line-2); }
+  .ov-card.cur .ov-thumb { outline-color: var(--accent); }
+  .ov-thumb .slide { width: 1600px; height: 900px; right: auto; bottom: auto; opacity: 1 !important; visibility: visible !important; transition: none !important; transform-origin: top left; pointer-events: none; }
+  .ov-thumb .slide [data-a] { opacity: 1 !important; animation: none !important; }
+  .ov-meta { display: flex; gap: 10px; margin-top: 10px; color: var(--ink-2); font-size: 12.5px; line-height: 1.45; }
+  .ov-meta b { font-family: var(--mono); color: var(--accent); flex-shrink: 0; }
+
+  .lightbox { position: fixed; inset: 0; z-index: 110; display: flex; align-items: center; justify-content: center; padding: 36px; background: rgba(20, 23, 28, 0.82); cursor: zoom-out; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); }
+  .lb-nav { position: fixed; top: 50%; z-index: 111; width: 52px; height: 52px; margin-top: -26px; border: 0; border-radius: 50%; cursor: pointer; font-size: 22px; color: var(--ink); background: rgba(255, 255, 255, 0.92); display: none; }
+  .lightbox.open.has-nav ~ .lb-nav { display: block; }
+  .lb-prev { left: 28px; } .lb-next { right: 28px; }
+  .lb-count { position: fixed; left: 50%; bottom: 18px; z-index: 111; transform: translateX(-50%); font: 600 13px/1 var(--mono); color: #fff; display: none; }
+  .lightbox.open.has-nav ~ .lb-count { display: block; }
